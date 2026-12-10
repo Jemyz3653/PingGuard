@@ -5,7 +5,7 @@ import static net.minecraft.commands.Commands.literal;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
@@ -35,19 +35,19 @@ public final class PingGuardCommand {
 
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 		dispatcher.register(literal("pingguard")
-				.requires(PermissionPredicates.require(PingGuard.id("command"), PermissionLevel.GAMEMASTERS))
+				.requires((java.util.function.Predicate<CommandSourceStack>)(java.util.function.Predicate<?>)PermissionPredicates.require(PingGuard.id("command"), PermissionLevel.GAMEMASTERS))
 				.then(literal("status").executes(PingGuardCommand::status))
 				.then(literal("reload").executes(PingGuardCommand::reload))
 				.then(literal("simulate")
 						.then(argument("player", EntityArgument.player())
-								.then(argument("extraMs", IntegerArgumentType.integer(0, 60000))
+								.then(argument("extraMs", IntegerArgument.integer(0, 60000))
 										.executes(PingGuardCommand::simulate))))
 				.then(literal("freeze")
 						.then(argument("player", EntityArgument.player())
-								.then(argument("seconds", IntegerArgumentType.integer(1, 60))
+								.then(argument("seconds", IntegerArgument.integer(1, 60))
 										.executes(PingGuardCommand::freeze))))
 				.then(literal("lagtest")
-						.then(argument("ms", IntegerArgumentType.integer(100, 10000))
+						.then(argument("ms", IntegerArgument.integer(100, 10000))
 								.executes(PingGuardCommand::lagtest)))
 				.then(literal("repack")
 						.then(argument("player", EntityArgument.player())
@@ -97,7 +97,7 @@ public final class PingGuardCommand {
 
 	private static int simulate(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
 		ServerPlayer player = EntityArgument.getPlayer(ctx, "player");
-		int extra = IntegerArgumentType.getInteger(ctx, "extraMs");
+		int extra = IntegerArgument.getInteger(ctx, "extraMs");
 		if (!LinkMonitor.simulate(player, extra)) return notTracked(ctx, player);
 		ctx.getSource().sendSuccess(() -> Component.literal(extra == 0
 				? "PingGuard: simulation off for " + player.getName().getString()
@@ -107,7 +107,7 @@ public final class PingGuardCommand {
 
 	private static int freeze(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
 		ServerPlayer player = EntityArgument.getPlayer(ctx, "player");
-		int seconds = IntegerArgumentType.getInteger(ctx, "seconds");
+		int seconds = IntegerArgument.getInteger(ctx, "seconds");
 		if (!LinkMonitor.freeze(player, seconds)) return notTracked(ctx, player);
 		ctx.getSource().sendSuccess(() -> Component.literal("PingGuard: pretending the server is dead for "
 				+ player.getName().getString() + " (" + seconds + " s)"), true);
@@ -121,7 +121,7 @@ public final class PingGuardCommand {
 	}
 
 	private static int lagtest(CommandContext<CommandSourceStack> ctx) {
-		int ms = IntegerArgumentType.getInteger(ctx, "ms");
+		int ms = IntegerArgument.getInteger(ctx, "ms");
 		ctx.getSource().sendSuccess(() -> Component.literal("PingGuard: blocking the server thread for " + ms
 				+ " ms - nobody should get a connection warning"), true);
 		// runs on the server thread right after this command: the whole server stands still

@@ -4,7 +4,7 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -41,7 +41,8 @@ public final class ConnectionHud {
 	private ConnectionHud() {
 	}
 
-	public static void extract(GuiGraphicsExtractor g, DeltaTracker deltaTracker) {
+	public static void extract(GuiGraphicsExtractor g) {
+        DeltaTracker deltaTracker=g.deltaTracker();
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null) return;
 
@@ -73,7 +74,7 @@ public final class ConnectionHud {
 		// blink the icon slowly when it's red
 		boolean iconOn = poor || (System.currentTimeMillis() / 500) % 2 == 0;
 		Identifier icon = poor ? SIGNAL_POOR : (iconOn ? SIGNAL_BAD : SIGNAL_LOST);
-		g.blit(RenderPipelines.GUI_TEXTURED, icon, x + 6, y + 6, 0f, 0f, 14, 14, 72, 72, 72, 72);
+		g.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, icon, x + 6, y + 6, 0f, 0f, 14, 14, 72, 72, 72, 72);
 
 		g.text(font, title, x + 26, y + 5, 0xFFFFFFFF);
 		g.text(font, ping, x + 26, y + 15, 0xFFFFFFFF);
@@ -113,14 +114,14 @@ public final class ConnectionHud {
 		g.pose().translate(centerX, cardBottom - (CardLayout.CARD_TOP + cardHeight) * scale);
 		g.pose().scale(scale, scale);
 
-		g.blit(RenderPipelines.GUI_TEXTURED, FRAMES, -half, CardLayout.CARD_TOP, 0f, (float) (frame * SCENE_TEX_H),
+		g.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, FRAMES, -half, CardLayout.CARD_TOP, 0f, (float) (frame * SCENE_TEX_H),
 				CardLayout.CARD_W, CardLayout.SCENE_H, SCENE_TEX_W, SCENE_TEX_H, SCENE_TEX_W, SCENE_TEX_H * CardLayout.FRAME_COUNT, color);
-		g.blit(RenderPipelines.GUI_TEXTURED, BAND, -half, bandTop, 0f, 0f,
+		g.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, BAND, -half, bandTop, 0f, 0f,
 				CardLayout.CARD_W, CardLayout.BAND_H, BAND_TEX_W, BAND_TEX_H, BAND_TEX_W, BAND_TEX_H, color);
-		g.blit(RenderPipelines.GUI_TEXTURED, LINE1, x1, CardLayout.LINE1_TOP, 0f, 0f,
+		g.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, LINE1, x1, CardLayout.LINE1_TOP, 0f, 0f,
 				CardLayout.LINE1_W, CardLayout.TEXT_BOX_H, CardLayout.LINE1_W * TEXT_PX_PER_FU, CardLayout.TEXT_BOX_H * TEXT_PX_PER_FU,
 				CardLayout.LINE1_W * TEXT_PX_PER_FU, CardLayout.TEXT_BOX_H * TEXT_PX_PER_FU, color);
-		g.blit(RenderPipelines.GUI_TEXTURED, LINE2, x2, CardLayout.LINE2_TOP, 0f, 0f,
+		g.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, LINE2, x2, CardLayout.LINE2_TOP, 0f, 0f,
 				CardLayout.LINE2_W, CardLayout.TEXT_BOX_H, CardLayout.LINE2_W * TEXT_PX_PER_FU, CardLayout.TEXT_BOX_H * TEXT_PX_PER_FU,
 				CardLayout.LINE2_W * TEXT_PX_PER_FU, CardLayout.TEXT_BOX_H * TEXT_PX_PER_FU, color);
 

@@ -1,3 +1,11 @@
+## Minecraft 26.4 — 1.0.3+26.4
+
+Updates HUD rendering, GUI pipeline, serializable command arguments and permissions; includes the vanilla-client resource pack.
+
+Requires Java 25, Fabric Loader 0.20.1+, and Fabric API 0.169.3+26.4 for Minecraft 26.4.
+
+[Download the 26.4 JAR](releases/pingguard-1.0.3+26.4.jar?raw=true).
+
 # PingGuard
 
 Fabric-мод для сервера Minecraft **26.3**: предупреждает игрока о плохом соединении.
